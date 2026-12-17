@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Share2, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
 
 export default function HealthAnalyticsDesignArticle() {
     return (
@@ -48,7 +48,7 @@ export default function HealthAnalyticsDesignArticle() {
 
                         <h3 className="font-display text-2xl text-text-primary mt-12">2. Peer Benchmarking and Group Profiles</h3>
                         <p>
-                            To make sovereign comparison meaningful, the dashboard features isolated peer benchmarking. Planners can evaluate a country's performance against defined groups (such as SADC member states, low-income economies, or countries with similar disease profiles). The interface uses percentile rankings to clearly contextualize a country's status.
+                            To make sovereign comparison meaningful, the dashboard features isolated peer benchmarking. Planners can evaluate a country&rsquo;s performance against defined groups (such as SADC member states, low-income economies, or countries with similar disease profiles). The interface uses percentile rankings to clearly contextualize a country&rsquo;s status.
                         </p>
 
                         <h3 className="font-display text-2xl text-text-primary mt-12">3. Direct Comparison Matrices</h3>
@@ -57,7 +57,7 @@ export default function HealthAnalyticsDesignArticle() {
                         </p>
 
                         <div className="border-l-4 border-accent-green pl-6 my-10 italic text-xl text-text-primary font-medium bg-hover/30 py-6 pr-6">
-                            "A dashboard should convert complex macroeconomic indicators into digestible, interactive decision layouts."
+                            &ldquo;A dashboard should convert complex macroeconomic indicators into digestible, interactive decision layouts.&rdquo;
                         </div>
 
                         <h3 className="font-display text-2xl text-text-primary mt-12">4. Sovereign Country Ledgers</h3>

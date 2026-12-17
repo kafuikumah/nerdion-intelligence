@@ -1,20 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import {
-    Database,
-    Cloud,
-    Smartphone,
-    Landmark,
-    Globe2,
-    GraduationCap,
-    HeartHandshake,
-    Lock,
-    Headset,
-    MessageSquare,
-    BarChart3,
-    Wrench,
-    Rocket,
-    type LucideIcon,
-} from "lucide-react";
+import { Database, Cloud, Smartphone, Landmark, Globe2, GraduationCap, HeartHandshake, Lock, Headset, MessageSquare, BarChart3, Wrench, Rocket, type LucideIcon } from "lucide-react";
 import {
     U,
     P,
@@ -74,7 +59,7 @@ export function Shadow({ x, y, r, o = 1 }: { x: number; y: number; r: number; o?
 }
 
 /** Upright cylinder without the store's rings. */
-export function Cyl({ cx, cy, z, h, r, tone = "glass" }: { cx: number; cy: number; z: number; h: number; r: number; tone?: "glass" | "blue" }) {
+function Cyl({ cx, cy, z, h, r, tone = "glass" }: { cx: number; cy: number; z: number; h: number; r: number; tone?: "glass" | "blue" }) {
     const [sx, yb] = P(cx, cy, z);
     const yt = yb - h * U;
     const rx = r * Math.SQRT2 * Math.cos(Math.PI / 6) * U;
@@ -88,7 +73,7 @@ export function Cyl({ cx, cy, z, h, r, tone = "glass" }: { cx: number; cy: numbe
     );
 }
 
-export function Person({ x, y, tone = "glass", i = 0, tag }: { x: number; y: number; tone?: "glass" | "blue"; i?: number; tag?: string }) {
+function Person({ x, y, tone = "glass", i = 0, tag }: { x: number; y: number; tone?: "glass" | "blue"; i?: number; tag?: string }) {
     const [hx, hy] = P(x, y, 1.47);
     return (
         <g className="hw-person" style={v(i)}>
@@ -114,7 +99,7 @@ export function Tag({ x, y, z, text, tone = "light" }: { x: number; y: number; z
 }
 
 /** All twelve edges of a box, dashed: a box that is planned but not built. */
-export function Wire({ x, y, z = 0, w, d, h }: { x: number; y: number; z?: number; w: number; d: number; h: number }) {
+function Wire({ x, y, z = 0, w, d, h }: { x: number; y: number; z?: number; w: number; d: number; h: number }) {
     const c: V3[] = [
         [x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z],
         [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h],

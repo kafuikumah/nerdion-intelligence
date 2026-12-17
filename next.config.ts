@@ -10,8 +10,9 @@ const isDev = process.env.NODE_ENV !== "production";
  *   and the splash boot script on statically rendered pages. Moving to
  *   per-request nonces would force every page to render dynamically; revisit
  *   if the site ever handles user data in the browser.
- * - When a consented analytics or embed provider is added (see ConsentGate),
- *   add its origin to script-src / connect-src / frame-src here.
+ * - When a consented analytics or embed provider is added (gate it on
+ *   readConsent() from src/lib/consent.ts), add its origin to
+ *   script-src / connect-src / frame-src here.
  */
 const csp = [
     "default-src 'self'",
@@ -62,6 +63,17 @@ const nextConfig: NextConfig = {
         // than child processes talking over loopback TCP, which some hosting
         // build sandboxes (e.g. Hostinger) block. Safe on Node 22.
         turbopackPluginRuntimeStrategy: "workerThreads",
+    },
+    // Retired case studies: send old links and search results to the portfolio.
+    async redirects() {
+        return [
+            "early-warning-system",
+            "education-tracking",
+            "beneficiary-feedback",
+            "infrastructure-reporting",
+            "portfolio-management",
+            "regional-monitoring",
+        ].map((slug) => ({ source: `/case-study/${slug}`, destination: "/our-work", permanent: true }));
     },
     async headers() {
         return [

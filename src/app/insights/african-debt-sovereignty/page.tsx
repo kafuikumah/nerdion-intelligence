@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Share2, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
 
 export default function DebtSovereigntyArticle() {
     return (
@@ -50,7 +50,7 @@ export default function DebtSovereigntyArticle() {
                         </p>
 
                         <div className="border-l-4 border-accent-green pl-6 my-10 italic text-xl text-text-primary font-medium bg-hover/30 py-6 pr-6">
-                            "Without data sovereignty, African nations remain dependent on external platforms to interpret, frame, and communicate their own fiscal narratives."
+                            &ldquo;Without data sovereignty, African nations remain dependent on external platforms to interpret, frame, and communicate their own fiscal narratives.&rdquo;
                         </div>
 
                         <h3 className="font-display text-2xl text-text-primary mt-12">The Rationale for the African Debt Monitoring Mechanism (ADMM)</h3>

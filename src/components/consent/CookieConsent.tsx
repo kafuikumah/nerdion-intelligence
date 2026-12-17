@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
     CATEGORIES,
     OPEN_PREFS_EVENT,
+    openConsentPreferences,
     readConsent,
     writeConsent,
     type ConsentCategory,
@@ -135,7 +136,7 @@ export function CookieSettingsButton({ className = "" }: { className?: string })
             type="button"
             data-fx="off"
             className={className}
-            onClick={() => window.dispatchEvent(new Event(OPEN_PREFS_EVENT))}
+            onClick={openConsentPreferences}
         >
             Cookie Settings
         </button>

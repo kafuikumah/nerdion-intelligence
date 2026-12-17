@@ -1,20 +1,8 @@
 import Image from "next/image";
+import { PARTNERS } from "@/lib/partners";
 
-type Partner = { name: string; logo: string; w: number; h: number };
-
-// Lead partners get the top row, larger.
-const LEAD: Partner[] = [
-    { name: "African Union Commission", logo: "/logos/african_union_logo.png", w: 1159, h: 561 },
-    { name: "African Renaissance Trust", logo: "/logos/african_renaissance_logo.png", w: 1261, h: 378 },
-];
-
-const REST: Partner[] = [
-    { name: "MTN", logo: "/logos/mtn_logo.png", w: 960, h: 397 },
-    { name: "Eco Africa Network", logo: "/logos/eco_africa_logo.png", w: 1379, h: 502 },
-    { name: "Ghana Water Company Limited", logo: "/logos/ghanawater_logo.png", w: 437, h: 421 },
-    { name: "CalBank", logo: "/logos/calbank_logo.png", w: 1144, h: 406 },
-    { name: "AirtelTigo", logo: "/logos/airteltigo_logo.png", w: 860, h: 269 },
-];
+const LEAD = PARTNERS.filter((p) => p.lead);
+const REST = PARTNERS.filter((p) => !p.lead);
 
 /*
  * Institutional partners as a ruled grid of logo cells. Logos sit in a dark,

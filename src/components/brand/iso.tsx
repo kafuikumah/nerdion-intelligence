@@ -16,7 +16,7 @@ export const r1 = (n: number) => Math.round(n * 10) / 10;
 export const P = (x: number, y: number, z = 0): [number, number] => [(x - y) * C * U, ((x + y) / 2 - z) * U];
 export const pts = (a: V3[]) => a.map(([x, y, z]) => P(x, y, z).map(r1).join(",")).join(" ");
 export const line = (a: V3[]) => "M" + a.map(([x, y, z]) => P(x, y, z).map(r1).join(" ")).join(" L");
-export const len2 = (a: V3[]) => {
+const len2 = (a: V3[]) => {
     const s = a.map(([x, y, z]) => P(x, y, z));
     const seg = s.slice(1).map((p, i) => Math.hypot(p[0] - s[i][0], p[1] - s[i][1]));
     return seg;
@@ -80,10 +80,10 @@ export function PlaneIcon({ Icon, x, y, size }: { Icon: LucideIcon; x: number; y
 
 /* ----------------------------------------------------------------- packets */
 
-export const RAW = "#F59E0B";
-export const OK = "#146EF5";
+const RAW = "#F59E0B";
+const OK = "#146EF5";
 
-export function PacketShape() {
+function PacketShape() {
     const s = 0.34;
     const a = -s / 2, b = s / 2;
     return (
@@ -96,7 +96,7 @@ export function PacketShape() {
     );
 }
 
-export function Packet({ route, path, dur, begin, from = OK, to, at, loop }: {
+function Packet({ route, path, dur, begin, from = OK, to, at, loop }: {
     route?: V3[]; path?: string; dur: number; begin: number; from?: string; to?: string; at?: number; loop?: boolean;
 }) {
     const d = path ?? line(route ?? []);

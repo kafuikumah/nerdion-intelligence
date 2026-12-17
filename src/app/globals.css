@@ -91,53 +91,6 @@ h4,
   animation-delay: 0.2s;
 }
 
-.stagger-3 {
-  animation-delay: 0.3s;
-}
-
-.stagger-4 {
-  animation-delay: 0.4s;
-}
-
-/* Continuous Logo Marquee (Left to Right) */
-@keyframes marquee-ltr {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-marquee-ltr {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr 25s linear infinite;
-}
-
-.animate-marquee-ltr:hover {
-  animation-play-state: paused;
-}
-
-/* Continuous Logo Marquee (Right to Left) */
-@keyframes marquee-rtl {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee-rtl {
-  display: flex;
-  width: max-content;
-  animation: marquee-rtl 25s linear infinite;
-}
-
-.animate-marquee-rtl:hover {
-  animation-play-state: paused;
-}
 /* =====================================================================
    NERDION BRAND REFRESH — 2026
    Square + terminal cursor. Blue #146EF5. Zalando Sans.

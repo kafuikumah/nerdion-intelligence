@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Share2, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
 
 export default function DebtSurveillanceArchitectureArticle() {
     return (
@@ -55,7 +55,7 @@ export default function DebtSurveillanceArchitectureArticle() {
                         </p>
 
                         <div className="border-l-4 border-accent-green pl-6 my-10 italic text-xl text-text-primary font-medium bg-hover/30 py-6 pr-6">
-                            "A central architecture concern was resolving currency volatility and reporting lags to enable fair, aggregated peer benchmarking."
+                            &ldquo;A central architecture concern was resolving currency volatility and reporting lags to enable fair, aggregated peer benchmarking.&rdquo;
                         </div>
 
                         <h3 className="font-display text-2xl text-text-primary mt-12">Interactive Analytics and Early Warning Risk Engines</h3>

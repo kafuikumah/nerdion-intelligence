@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Share2, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
 
 export default function HealthDeclarationsArticle() {
     return (
@@ -50,7 +50,7 @@ export default function HealthDeclarationsArticle() {
                         </p>
 
                         <div className="border-l-4 border-accent-green pl-6 my-10 italic text-xl text-text-primary font-medium bg-hover/30 py-6 pr-6">
-                            "By linking health financing data directly to physical outcomes, the platform helps sovereign planners justify national healthcare allocations."
+                            &ldquo;By linking health financing data directly to physical outcomes, the platform helps sovereign planners justify national healthcare allocations.&rdquo;
                         </div>
 
                         <h3 className="font-display text-2xl text-text-primary mt-12">Benchmarking Sovereign Performance</h3>

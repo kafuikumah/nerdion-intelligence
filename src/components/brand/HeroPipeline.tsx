@@ -1,14 +1,5 @@
 import type { CSSProperties } from "react";
-import {
-    Database,
-    Smartphone,
-    MapPinned,
-    Coins,
-    Landmark,
-    Users,
-    ClipboardCheck,
-    type LucideIcon,
-} from "lucide-react";
+import { Database, Smartphone, MapPinned, Coins, Landmark, Users, ClipboardCheck, type LucideIcon } from "lucide-react";
 import { PipelineMotion } from "./PipelineMotion";
 import { U, P, r1, pts, line, floorM, wallYM, wallXM, Box, Disc, PlaneIcon, Stream, type V3 } from "./iso";
 

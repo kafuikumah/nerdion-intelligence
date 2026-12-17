@@ -30,7 +30,7 @@ import {
     type LucideIcon,
 } from "lucide-react";
 
-export type Capability = { name: string; Icon: LucideIcon; text: string };
+type Capability = { name: string; Icon: LucideIcon; text: string };
 export type Practice = {
     n: string;
     id: string;

@@ -2,24 +2,7 @@ import Link from "next/link";
 import { ExecCard } from "@/components/about/ExecCard";
 import { PageHero } from "@/components/brand/PageHero";
 import { SceneOffices } from "@/components/brand/heroScenes";
-import {
-    ArrowRight,
-    ShieldCheck,
-    Lock,
-    Users,
-    Users2,
-    Briefcase,
-    Settings,
-    Award,
-    Scale,
-    Activity,
-    Sprout,
-    Globe,
-    Coins,
-    HeartHandshake,
-    Database,
-    Search
-} from "lucide-react";
+import { ArrowRight, Users, Settings, Activity, Sprout, Globe, Coins, HeartHandshake, Database, Search } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 import { PartnerGrid } from "@/components/PartnerGrid";
 

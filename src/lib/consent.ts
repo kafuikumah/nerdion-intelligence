@@ -7,10 +7,10 @@
  * everyone is asked again.
  */
 
-export const CONSENT_COOKIE = "nerdion_consent";
-export const CONSENT_VERSION = 1;
-export const CONSENT_MAX_AGE_DAYS = 180; // re-ask about every six months
-export const CONSENT_EVENT = "nerdion:consent";
+const CONSENT_COOKIE = "nerdion_consent";
+const CONSENT_VERSION = 1;
+const CONSENT_MAX_AGE_DAYS = 180; // re-ask about every six months
+const CONSENT_EVENT = "nerdion:consent";
 export const OPEN_PREFS_EVENT = "nerdion:consent-open";
 
 export type ConsentCategory = "analytics" | "functional" | "marketing";
@@ -60,10 +60,6 @@ export function writeConsent(choice: Pick<Consent, ConsentCategory>): Consent {
         `; Max-Age=${CONSENT_MAX_AGE_DAYS * 86400}; Path=/; SameSite=Lax${secure}`;
     window.dispatchEvent(new CustomEvent<Consent>(CONSENT_EVENT, { detail: consent }));
     return consent;
-}
-
-export function hasConsent(category: ConsentCategory): boolean {
-    return readConsent()?.[category] === true;
 }
 
 /** Re-open the preferences panel (e.g. from a "Cookie settings" link). */

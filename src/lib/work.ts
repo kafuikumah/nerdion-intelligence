@@ -3,8 +3,10 @@
  * screenshots in /public/work were captured from them.
  */
 
+import { partnerLogo } from "./partners";
+
 export type Screen = { src: string; alt: string; caption: string };
-export type Feature = { title: string; text: string };
+type Feature = { title: string; text: string };
 export type Project = {
     slug: string;
     client: string;
@@ -31,7 +33,7 @@ export const PROJECTS: Project[] = [
         slug: "admm",
         client: "African Union Commission",
         clientShort: "AUC",
-        logo: { src: "/logos/african_union_logo.png", w: 1159, h: 561 },
+        logo: partnerLogo("African Union Commission"),
         product: "African Debt Monitoring Mechanism",
         title: "One continent. One debt picture.",
         tagline:
@@ -71,7 +73,7 @@ export const PROJECTS: Project[] = [
         slug: "health-financing-dashboard",
         client: "African Renaissance Trust",
         clientShort: "ART",
-        logo: { src: "/logos/african_renaissance_logo.png", w: 1261, h: 378 },
+        logo: partnerLogo("African Renaissance Trust"),
         product: "Health Financing Insights Africa",
         title: "Drumming Africa towards transformational development.",
         tagline:

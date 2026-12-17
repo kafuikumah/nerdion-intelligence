@@ -2,36 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/brand/PageHero";
 import { PracticeHub } from "@/components/practice/PracticeHub";
 import { ScenePractices } from "@/components/brand/heroScenes";
-import {
-    ArrowRight,
-    Database,
-    Activity,
-    Sprout,
-    Globe,
-    Coins,
-    CheckCircle2,
-    Map,
-    BarChart3,
-    TrendingUp,
-    Shield,
-    FileText,
-    Settings,
-    GitBranch,
-    Code2,
-    BrainCircuit,
-    LineChart,
-    Smartphone,
-    Layout,
-    PenTool,
-    Server,
-    Eye,
-    Star,
-    Bot,
-    PieChart,
-    Network,
-    Target,
-    Search
-} from "lucide-react";
+import { ArrowRight, FileText, LineChart, Smartphone, Layout, PenTool, Server, Eye, Star, Bot, PieChart, Network, Target, Search } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 
 const practices = [
