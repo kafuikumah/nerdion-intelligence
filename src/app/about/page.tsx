@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { ExecCard } from "@/components/about/ExecCard";
 import { PageHero } from "@/components/brand/PageHero";
 import { SceneOffices } from "@/components/brand/heroScenes";
-import { ArrowRight, Users, Settings, Activity, Sprout, Globe, Coins, HeartHandshake, Database, Search } from "lucide-react";
+import { Users, Settings, Activity, Sprout, Globe, Coins, HeartHandshake, Database, Search } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 import { PartnerMarquee } from "@/components/PartnerMarquee";
 
@@ -202,12 +201,9 @@ export default function About() {
                         <h2 className="font-display text-4xl lg:text-5xl text-text-primary mb-8 leading-tight">
                             Co-creation and managed technical support
                         </h2>
-                        <p className="text-lg text-text-secondary leading-relaxed mb-8 text-base">
+                        <p className="text-lg text-text-secondary leading-relaxed text-base">
                             We don&apos;t take a one-size-fits-all approach. Every development partner has unique decision flow structures, data collection constraints, and strategic mandates.
                         </p>
-                        <Link href="/contact" className="inline-flex items-center gap-2 text-accent-green font-semibold hover:gap-3 transition-all">
-                            Discuss Engagement Models <ArrowRight className="w-4 h-4" />
-                        </Link>
                     </div>
                     <div className="space-y-6">
                         {[
