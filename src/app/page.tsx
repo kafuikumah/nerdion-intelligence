@@ -179,32 +179,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Bottom CTA Band */}
-      <section className="bg-hover/50 border-t border-accent-green py-24 lg:py-32">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 text-center animate-in">
-          <h2 className="font-display text-3xl md:text-5xl lg:text-7xl text-text-primary mb-8 max-w-4xl mx-auto leading-tight">
-            Ready to make your data work for the world?
-          </h2>
-          <p className="text-lg text-text-secondary mb-12 max-w-2xl mx-auto">
-            Let&apos;s discuss how we can help your organization turn evidence into impact with precision and clarity.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-10 py-5 bg-accent-green text-white rounded-sm hover:bg-accent-green/90 transition-all shadow-md group"
-            >
-              Start a Conversation <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              href="/our-work"
-              className="inline-flex items-center gap-2 px-10 py-5 border-2 border-accent-green text-accent-green rounded-sm hover:bg-white transition-all shadow-sm"
-            >
-              View Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
