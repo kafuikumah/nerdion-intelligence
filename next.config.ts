@@ -58,6 +58,10 @@ const nextConfig: NextConfig = {
     },
     experimental: {
         optimizePackageImports: ["lucide-react"],
+        // Run Turbopack's PostCSS/Babel evaluation in worker threads rather
+        // than child processes talking over loopback TCP, which some hosting
+        // build sandboxes (e.g. Hostinger) block. Safe on Node 22.
+        turbopackPluginRuntimeStrategy: "workerThreads",
     },
     async headers() {
         return [
