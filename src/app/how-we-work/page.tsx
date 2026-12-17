@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { PageHero } from "@/components/brand/PageHero";
 import { SceneIntegrate } from "@/components/how-we-work/scenes";
-import { Globe, Code, Briefcase, ShieldCheck, ArrowRight } from "lucide-react";
+import { Globe, Code } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 import { HowWeWork } from "@/components/how-we-work/HowWeWork";
 import { PhaseTimeline } from "@/components/how-we-work/PhaseTimeline";
@@ -70,40 +69,6 @@ export default function HowWeWorkPage() {
                         </p>
                     </div>
                     <PhaseTimeline />
-                </div>
-            </section>
-
-            {/* Who We Work For */}
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-20 lg:py-32">
-                <div className="grid lg:grid-cols-12 gap-16 items-center">
-                    <div className="lg:col-span-5 animate-in">
-                        <h2 className="font-display text-4xl lg:text-5xl text-text-primary tracking-tight mb-8">
-                            Who we work for
-                        </h2>
-                        <p className="text-xl text-text-secondary leading-relaxed mb-8">
-                            Our work targets a persistent gap where technology solutions optimised for private/commercial incentives are not aligned with the unique context and needs of development organisations.
-                        </p>
-                        <Link href="/contact" className="inline-flex items-center gap-3 text-sm font-mono uppercase text-text-secondary hover:text-accent-green transition-colors group">
-                            Start a conversation <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
-                        </Link>
-                    </div>
-                    <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6 animate-in stagger-1">
-                        <div className="p-8 border border-border-warm bg-white hover:border-accent-green transition-colors rounded-2xl">
-                            <div className="mb-6"><GlassmorphicIcon icon={Globe} size="md" /></div>
-                            <h3 className="font-display text-xl mb-3">Development Agencies</h3>
-                            <p className="text-sm text-text-secondary leading-relaxed">Multilaterals and bilateral agencies operating in complex public finance environments with fragmented data.</p>
-                        </div>
-                        <div className="p-8 border border-border-warm bg-white hover:border-accent-green transition-colors rounded-2xl">
-                            <div className="mb-6"><GlassmorphicIcon icon={Briefcase} size="md" /></div>
-                            <h3 className="font-display text-xl mb-3">International NGOs</h3>
-                            <p className="text-sm text-text-secondary leading-relaxed">Organizations requiring robust monitoring, evaluation, and impact tracking across decentralized field offices.</p>
-                        </div>
-                        <div className="p-8 border border-border-warm bg-white hover:border-accent-green transition-colors sm:col-span-2 rounded-2xl">
-                            <div className="mb-6"><GlassmorphicIcon icon={ShieldCheck} size="md" /></div>
-                            <h3 className="font-display text-xl mb-3">Social Impact Delivery Partners</h3>
-                            <p className="text-sm text-text-secondary leading-relaxed max-w-xl">Groups holding different expectations and mandates that prioritise equity and measurable outcomes for people, requiring auditable data pipelines and decision-ready analytics.</p>
-                        </div>
-                    </div>
                 </div>
             </section>
         </div>
