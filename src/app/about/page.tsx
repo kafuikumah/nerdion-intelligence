@@ -4,7 +4,7 @@ import { PageHero } from "@/components/brand/PageHero";
 import { SceneOffices } from "@/components/brand/heroScenes";
 import { ArrowRight, Users, Settings, Activity, Sprout, Globe, Coins, HeartHandshake, Database, Search } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
-import { PartnerGrid } from "@/components/PartnerGrid";
+import { PartnerMarquee } from "@/components/PartnerMarquee";
 
 export default function About() {
     return (
@@ -20,7 +20,7 @@ export default function About() {
 
             {/* TECH Values Section */}
             <section id="values" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
-                <div className="mb-16">
+                <div className="mb-6 lg:mb-8">
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Operating Values (TECH)</h2>
                 </div>
 
@@ -63,7 +63,7 @@ export default function About() {
 
             {/* Leadership Section */}
             <section id="team" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
-                <div className="mb-16">
+                <div className="mb-6 lg:mb-8">
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Executive Committee</h2>
                 </div>
 
@@ -171,7 +171,7 @@ export default function About() {
 
             {/* Corporate Structure Grid */}
             <section id="structure" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
-                <div className="mb-16">
+                <div className="mb-6 lg:mb-8">
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Technical Expert Divisions</h2>
                 </div>
 
@@ -229,11 +229,10 @@ export default function About() {
 
             {/* Partnerships Section */}
             <section id="partners" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
-                <div className="mb-16">
-                    <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Trusted by international and regional allies</h2>
-                </div>
-
-                <PartnerGrid />
+                <h2 className="font-display text-2xl lg:text-4xl text-text-primary mb-6 lg:mb-8">
+                    Trusted by international and regional allies
+                </h2>
+                <PartnerMarquee />
             </section>
         </div>
     );

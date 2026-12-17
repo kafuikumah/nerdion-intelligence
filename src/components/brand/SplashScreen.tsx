@@ -18,6 +18,54 @@ export function isSplashDone() {
 const LINE_1 = "We build";
 const LINE_2 = "technology for Africa and the world.";
 
+/*
+ * Loading bar: runs for at least MIN_MS, holds below 100% until the page has
+ * finished loading, and never waits longer than MAX_MS in total.
+ */
+const MIN_MS = 1300;
+const MAX_MS = 2600;
+const HOLD = 92;
+
+/** Fills the bar and counts the percentage, frame by frame, without re-rendering. */
+function runProgress(bar: HTMLElement, label: HTMLElement, wrap: HTMLElement, signal: AbortSignal) {
+    return new Promise<void>((resolve, reject) => {
+        let loaded = document.readyState === "complete";
+        const onLoad = () => { loaded = true; };
+        if (!loaded) window.addEventListener("load", onLoad, { once: true });
+        const t0 = performance.now();
+        let shown = 0;
+        let raf = 0;
+        const paint = (pct: number) => {
+            bar.style.transform = `scaleX(${pct / 100})`;
+            wrap.style.setProperty("--p", String(pct / 100));
+            label.textContent = `${Math.round(pct)}%`;
+            wrap.setAttribute("aria-valuenow", String(Math.round(pct)));
+        };
+        const tick = (now: number) => {
+            const t = now - t0;
+            const done = loaded || t >= MAX_MS;
+            // Ease toward 100 once loaded (or out of time), otherwise toward HOLD.
+            const ease = 1 - Math.pow(1 - Math.min(1, t / MIN_MS), 3);
+            const target = (done ? 100 : HOLD) * ease;
+            shown = Math.max(shown, shown + (target - shown) * 0.18);
+            if (done && t >= MIN_MS && target - shown < 0.4) shown = 100;
+            paint(shown);
+            if (shown >= 100) {
+                window.removeEventListener("load", onLoad);
+                resolve();
+                return;
+            }
+            raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        signal.addEventListener("abort", () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener("load", onLoad);
+            reject(new DOMException("aborted", "AbortError"));
+        }, { once: true });
+    });
+}
+
 const wait = (ms: number, signal: AbortSignal) =>
     new Promise<void>((resolve, reject) => {
         const t = setTimeout(resolve, ms);
@@ -35,6 +83,9 @@ export function SplashScreen() {
     const l1 = useRef<HTMLSpanElement>(null);
     const l2 = useRef<HTMLSpanElement>(null);
     const cur = useRef<HTMLSpanElement>(null);
+    const prog = useRef<HTMLDivElement>(null);
+    const fill = useRef<HTMLSpanElement>(null);
+    const pct = useRef<HTMLSpanElement>(null);
     const ctrl = useRef<AbortController | null>(null);
 
     const finish = useCallback(() => {
@@ -70,7 +121,10 @@ export function SplashScreen() {
                 await typeInto(l1.current!, LINE_1, 48);
                 await wait(260, s);
                 await typeInto(l2.current!, LINE_2, 20);
-                await wait(900, s);
+                await wait(250, s);
+                prog.current!.classList.add("is-on");
+                await runProgress(fill.current!, pct.current!, prog.current!, s);
+                await wait(380, s);
                 setPhase("leaving");
             } catch {
                 /* skipped */
@@ -125,6 +179,20 @@ export function SplashScreen() {
                 </span>
                 <span aria-hidden="true" className="l2"><span ref={l2} /></span>
             </h1>
+            <div
+                ref={prog}
+                className="splash-prog"
+                role="progressbar"
+                aria-label="Loading"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={0}
+            >
+                <span ref={pct} className="splash-pct" aria-hidden="true">0%</span>
+                <span className="splash-track" aria-hidden="true">
+                    <span ref={fill} className="splash-fill" />
+                </span>
+            </div>
             <div className="splash-foot">
                 <span className="flex items-center gap-4">
                     <span className="h-5 block"><NerdionLogo tone="ink" showTm={false} animate={false} title="Nerdion" /></span>
