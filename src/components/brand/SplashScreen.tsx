@@ -15,8 +15,8 @@ export function isSplashDone() {
     return d.classList.contains("splash-skip") || !d.classList.contains("splash-active");
 }
 
-const LINE_1 = "We build";
-const LINE_2 = "technology for Africa and the world.";
+const LINE_1 = "Building";
+const LINE_2 = "technology for Africa’s development";
 
 /*
  * Loading bar: runs for at least MIN_MS, holds below 100% until the page has
