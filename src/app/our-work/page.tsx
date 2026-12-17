@@ -98,16 +98,6 @@ export default function OurWork() {
                     </div>
                 </section>
             ))}
-
-            {/* CTA */}
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-28 lg:py-40 text-center">
-                <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.03em] mb-10">
-                    Your platform could be next
-                </h2>
-                <Link href="/contact" className="wk-btn wk-btn--solid inline-flex">
-                    Start a conversation <ArrowRight className="w-4 h-4" />
-                </Link>
-            </section>
         </div>
     );
 }
