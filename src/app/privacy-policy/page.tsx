@@ -1,27 +1,19 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, Lock, Eye, Globe } from "lucide-react";
+import { PageHero } from "@/components/brand/PageHero";
+import { SceneEngineer } from "@/components/how-we-work/scenes";
+import { ArrowLeft } from "lucide-react";
 
 export default function PrivacyPolicy() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
             {/* Header */}
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
-                <nav className="flex gap-2 text-xs font-mono text-text-secondary uppercase mb-12">
-                    <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                    <span>/</span>
-                    <span className="text-text-primary">Privacy Policy</span>
-                </nav>
-
-                <div className="max-w-4xl animate-in">
-                    <p className="font-mono text-accent-green text-xs uppercase mb-4">Legal & Governance</p>
-                    <h1 className="font-display text-4xl lg:text-6xl text-text-primary tracking-tight leading-tight">
-                        Privacy Policy
-                    </h1>
-                    <p className="text-sm font-mono text-text-secondary mt-6">LAST UPDATED: JULY 28, 2026</p>
-                </div>
-            </section>
+            <PageHero
+                crumbs={[{ label: "Privacy Policy" }]}
+                title="Privacy Policy"
+                scene={<SceneEngineer labels={["STAGING", "ISOLATION", "ACCESS"]} />}
+            >
+                <span className="pgh-badge">LAST UPDATED: JULY 28, 2026</span>
+            </PageHero>
 
             {/* Content Section */}
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">
@@ -34,7 +26,8 @@ export default function PrivacyPolicy() {
                         <a href="#staging" className="block text-text-secondary hover:text-accent-green transition-colors">3. Data Staging Isolation</a>
                         <a href="#subject-rights" className="block text-text-secondary hover:text-accent-green transition-colors">4. Data Subject Rights</a>
                         <a href="#retention" className="block text-text-secondary hover:text-accent-green transition-colors">5. Retention & Disposal</a>
-                        <a href="#contact" className="block text-text-secondary hover:text-accent-green transition-colors">6. Officer Contacts</a>
+                        <a href="#cookies" className="block text-text-secondary hover:text-accent-green transition-colors">6. Cookies & Consent</a>
+                        <a href="#contact" className="block text-text-secondary hover:text-accent-green transition-colors">7. Officer Contacts</a>
                     </div>
                 </div>
 
@@ -84,7 +77,7 @@ export default function PrivacyPolicy() {
                             <ul className="list-disc pl-6 space-y-2">
                                 <li>The right to be informed about how their personal indicators are processed.</li>
                                 <li>The right to access their specific records and request corrections.</li>
-                                <li>The right to request erasure ("the right to be forgotten") from staging platforms.</li>
+                                <li>The right to request erasure (&ldquo;the right to be forgotten&rdquo;) from staging platforms.</li>
                             </ul>
                             <p className="mt-4">
                                 If you are a program participant seeking to exercise these rights, please contact the specific executing agency/NGO, or reach out to our office for redirection.
@@ -101,12 +94,26 @@ export default function PrivacyPolicy() {
                             </p>
                         </section>
 
+                        <section id="cookies" className="scroll-mt-24">
+                            <h2 className="font-display text-2xl text-text-primary mb-4 border-b border-border-warm pb-3">6. Cookies &amp; Consent</h2>
+                            <p className="mb-4">
+                                This website sets only strictly necessary cookies by default. Optional categories (functional, analytics and marketing) stay off until you opt in through the cookie banner, and you can change or withdraw your choice at any time from &ldquo;Cookie Settings&rdquo; in the site footer.
+                            </p>
+                            <ul className="list-disc pl-6 space-y-2 mb-4">
+                                <li><strong className="text-text-primary">nerdion_consent</strong> &mdash; strictly necessary. Records your cookie choices and when you made them. First-party, kept for 180 days.</li>
+                                <li><strong className="text-text-primary">nerdion:splash</strong> &mdash; strictly necessary, session storage (not a cookie). Remembers that you have seen the welcome animation in this browser tab and is cleared when the tab closes.</li>
+                            </ul>
+                            <p>
+                                We will list any functional, analytics or marketing cookies here, with their provider and lifetime, before we introduce them. We ask for consent again roughly every six months, or sooner if these categories change.
+                            </p>
+                        </section>
+
                         <section id="contact" className="scroll-mt-24">
-                            <h2 className="font-display text-2xl text-text-primary mb-4 border-b border-border-warm pb-3">6. Officer Contacts</h2>
+                            <h2 className="font-display text-2xl text-text-primary mb-4 border-b border-border-warm pb-3">7. Officer Contacts</h2>
                             <p className="mb-4">
                                 If you have any inquiries regarding data protection policies or wish to report a perceived data discrepancy, please contact our Data Protection Officer:
                             </p>
-                            <div className="p-6 bg-white border border-border-warm text-xs font-mono space-y-1.5 w-fit">
+                            <div className="p-6 bg-white border border-border-warm text-xs font-mono space-y-1.5 w-fit rounded-xl">
                                 <p className="font-semibold text-text-primary">Data Protection Officer (DPO)</p>
                                 <p>Nerdion Systems Limited</p>
                                 <p>Email: dpo@nerdionsystems.com</p>

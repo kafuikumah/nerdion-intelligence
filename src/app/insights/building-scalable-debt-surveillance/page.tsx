@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft, Share2, Calendar, User, Tag } from "lucide-react";
 
@@ -17,7 +15,6 @@ export default function DebtSurveillanceArchitectureArticle() {
                 </nav>
 
                 <div className="max-w-4xl animate-in">
-                    <p className="font-mono text-accent-green text-xs uppercase mb-4">Technical Guide / Architecture</p>
                     <h1 className="font-display text-4xl lg:text-6xl text-text-primary tracking-tight leading-tight mb-8">
                         Engineering for Macroeconomic Surveillance: Behind the ADMM Technical Architecture
                     </h1>
@@ -72,7 +69,7 @@ export default function DebtSurveillanceArchitectureArticle() {
                 </div>
 
                 <div className="lg:col-span-4 animate-in stagger-2">
-                    <div className="bg-white border border-border-warm p-10">
+                    <div className="bg-white border border-border-warm p-10 rounded-2xl">
                         <h4 className="font-mono text-[10px] text-text-secondary uppercase mb-6 border-b border-border-warm pb-4">
                             Technical Elements
                         </h4>

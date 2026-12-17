@@ -1,30 +1,23 @@
-"use client";
-
 import Link from "next/link";
+import { PageHero } from "@/components/brand/PageHero";
+import { SceneSpecialists } from "@/components/how-we-work/scenes";
 import { Send, Mail, Phone, Clock, ShieldCheck } from "lucide-react";
+import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 
 export default function Contact() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
-            {/* Hero */}
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-20 lg:py-32 text-center animate-in">
-                <nav className="flex justify-center gap-2 text-xs font-mono text-text-secondary uppercase mb-8">
-                    <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                    <span>/</span>
-                    <span className="text-text-primary">Contact</span>
-                </nav>
-                <h1 className="font-display text-6xl lg:text-8xl text-text-primary mb-8 tracking-tight">
-                    Start a project.
-                </h1>
-                <p className="text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
-                    Ready to build a system that works for your mission? Contact our specialists to discuss your organization&apos;s digital journey.
-                </p>
-            </section>
+            <PageHero
+                crumbs={[{ label: "Contact" }]}
+                title="Start a project."
+                lead={<>Ready to build a system that works for your mission? Contact our specialists to discuss your organization&apos;s digital journey.</>}
+                scene={<SceneSpecialists />}
+            />
 
             {/* Contact Grid */}
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16 animate-in stagger-1">
                 {/* Form */}
-                <div className="lg:col-span-7 bg-white border border-border-warm p-10 lg:p-16 shadow-sm">
+                <div className="lg:col-span-7 bg-white border border-border-warm p-10 lg:p-16 shadow-sm rounded-3xl">
                     <form className="space-y-8">
                         <div className="grid md:grid-cols-2 gap-8">
                             <div className="flex flex-col gap-2">
@@ -53,7 +46,7 @@ export default function Contact() {
                             <label className="font-mono text-[10px] text-text-secondary uppercase">Your Message</label>
                             <textarea rows={4} className="px-0 py-3 border-b border-border-warm focus:border-accent-green focus:outline-none transition-colors text-text-primary resize-none placeholder:text-gray-300" placeholder="Tell us about the challenge you&apos;re looking to solve..."></textarea>
                         </div>
-                        <button type="submit" className="w-full py-5 bg-accent-green text-white font-medium hover:bg-accent-green/90 transition-all flex items-center justify-center gap-3 group shadow-md">
+                        <button type="submit" className="w-full py-5 bg-accent-green text-white font-medium hover:bg-accent-green/90 transition-all flex items-center justify-center gap-3 group shadow-md rounded-sm">
                             Send Inquiry <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </button>
                     </form>
@@ -63,27 +56,21 @@ export default function Contact() {
                 <div className="lg:col-span-5 space-y-12">
                     <div className="space-y-10">
                         <div className="flex gap-6">
-                            <div className="w-12 h-12 bg-hover flex items-center justify-center shrink-0">
-                                <Mail className="w-5 h-5 text-accent-green" />
-                            </div>
+                            <GlassmorphicIcon icon={Mail} size="sm" />
                             <div>
                                 <p className="font-mono text-[10px] text-text-secondary uppercase mb-1">Email</p>
                                 <p className="text-lg text-text-primary font-medium">info@nerdionsystems.com</p>
                             </div>
                         </div>
                         <div className="flex gap-6">
-                            <div className="w-12 h-12 bg-hover flex items-center justify-center shrink-0">
-                                <Phone className="w-5 h-5 text-accent-green" />
-                            </div>
+                            <GlassmorphicIcon icon={Phone} size="sm" />
                             <div>
                                 <p className="font-mono text-[10px] text-text-secondary uppercase mb-1">Phone</p>
                                 <p className="text-lg text-text-primary font-medium">+233 24 104 9063</p>
                             </div>
                         </div>
                         <div className="flex gap-6">
-                            <div className="w-12 h-12 bg-hover flex items-center justify-center shrink-0">
-                                <Clock className="w-5 h-5 text-accent-green" />
-                            </div>
+                            <GlassmorphicIcon icon={Clock} size="sm" />
                             <div>
                                 <p className="font-mono text-[10px] text-text-secondary uppercase mb-1">Response Time</p>
                                 <p className="text-lg text-text-primary font-medium">Typically 24–48 hours</p>
@@ -91,9 +78,9 @@ export default function Contact() {
                         </div>
                     </div>
 
-                    <div className="bg-footer p-10 border border-border-warm">
+                    <div className="bg-footer p-10 border border-border-warm rounded-2xl">
                         <div className="flex items-center gap-3 mb-6">
-                            <ShieldCheck className="w-6 h-6 text-accent-green" />
+                            <GlassmorphicIcon icon={ShieldCheck} size="sm" />
                             <h3 className="font-display text-xl text-text-primary">Vendor Registration</h3>
                         </div>
                         <p className="text-sm text-text-secondary leading-relaxed mb-6">
@@ -112,7 +99,7 @@ export default function Contact() {
                         { city: "Accra", type: "HQ & Engineering Hub", flag: "🇬🇭", address: "One Airport Square, Airport City, Accra, Ghana" },
                         { city: "Manchester", type: "Strategy & Partnerships", flag: "🇬🇧", address: "Piccadilly Place, Manchester, UK" },
                     ].map((office, idx) => (
-                        <div key={idx} className="bg-white border border-border-warm p-10">
+                        <div key={idx} className="bg-white border border-border-warm p-10 rounded-2xl">
                             <div className="flex justify-between items-start mb-8">
                                 <span className="text-4xl">{office.flag}</span>
                                 <span className="font-mono text-[10px] text-text-secondary uppercase">{office.city}</span>

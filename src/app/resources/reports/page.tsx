@@ -1,35 +1,17 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowLeft, FileText } from "lucide-react";
+import { PageHero } from "@/components/brand/PageHero";
+import { SceneLibrary } from "@/components/brand/heroScenes";
+import { ArrowLeft } from "lucide-react";
 
 export default function Reports() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
-            {/* Hero */}
-            <section className="relative w-full h-[60vh] min-h-[500px] flex flex-col justify-end px-6 lg:px-12 py-16 lg:py-24 bg-cover bg-center mb-16 lg:mb-24" style={{ backgroundImage: "url('/hero_reports.png')" }}>
-                <div className="absolute inset-0 bg-black/60 z-0"></div>
-                <div className="relative z-10 max-w-[1440px] mx-auto w-full h-full flex flex-col justify-end">
-                    <div>
-                        <nav className="flex gap-2 text-xs font-mono text-gray-300 uppercase mb-8">
-                            <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                            <span>/</span>
-                            <span className="text-white">Resources</span>
-                            <span>/</span>
-                            <span className="text-white">Reports</span>
-                        </nav>
-                        <p className="font-mono text-accent-green text-xs uppercase mb-4 flex items-center gap-2">
-                            <FileText className="w-4 h-4" /> Knowledgebase
-                        </p>
-                        <h1 className="font-display text-5xl lg:text-7xl text-white mb-6 max-w-4xl tracking-tight animate-in">
-                            Reports & Industry Findings
-                        </h1>
-                        <p className="text-lg text-gray-300 max-w-2xl leading-relaxed animate-in stagger-1 pb-12">
-                            COMING SOON
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PageHero
+                crumbs={[{ label: "Resources" }, { label: "Reports" }]}
+                title={<>Reports & Industry Findings</>}
+                lead="COMING SOON"
+                scene={<SceneLibrary />}
+            />
 
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">
                 <div className="hidden lg:block lg:col-span-3">

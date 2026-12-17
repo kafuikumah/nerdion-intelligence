@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
-import Image from "next/image";
+import { NerdionLogo } from "@/components/brand/NerdionLogo";
 
 const navItems = [
     { label: "HOME", href: "/" },
@@ -32,7 +32,8 @@ export function Navigation() {
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -43,15 +44,10 @@ export function Navigation() {
         >
             <nav className="max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-3 group">
-                    <Image
-                        src="/nerdion_logo.png"
-                        alt="Nerdion Systems"
-                        width={180}
-                        height={40}
-                        className="h-9 w-auto object-contain transition-transform group-hover:scale-105"
-                        priority
-                    />
+                <Link href="/" className="flex items-center gap-3 group" aria-label="Nerdion Systems — home">
+                    <span className="block h-7 lg:h-8">
+                        <NerdionLogo tone="blue" title="Nerdion Systems — home" />
+                    </span>
                 </Link>
 
                 {/* Desktop Nav */}
@@ -62,7 +58,7 @@ export function Navigation() {
                                 <div key={item.label} className="pl-2">
                                     <Link
                                         href={item.href}
-                                        className="inline-flex items-center justify-center px-6 py-3 bg-[#0433D3] text-white text-[12px] font-medium tracking-wide uppercase hover:bg-[#032BA1] transition-all rounded-sm"
+                                        className="inline-flex items-center justify-center px-6 py-3 bg-[#146EF5] text-white text-[12px] font-medium tracking-wide uppercase hover:bg-[#0B5AD9] transition-all rounded-sm"
                                     >
                                         {item.label}
                                     </Link>
@@ -101,10 +97,10 @@ export function Navigation() {
                                                     className={`block px-8 py-6 group/item ${i !== item.megaMenu.length - 1 ? 'border-b border-gray-100' : ''}`}
                                                 >
                                                     <div className="inline-block relative mb-1.5">
-                                                        <h4 className="text-[13px] font-semibold text-text-primary uppercase group-hover/item:text-[#0433D3] transition-colors">
+                                                        <h4 className="text-[13px] font-semibold text-text-primary uppercase group-hover/item:text-[#146EF5] transition-colors">
                                                             {sub.title}
                                                         </h4>
-                                                        <span className="absolute left-0 -bottom-0.5 w-0 h-[2px] bg-[#0433D3] transition-all duration-300 group-hover/item:w-full"></span>
+                                                        <span className="absolute left-0 -bottom-0.5 w-0 h-[2px] bg-[#146EF5] transition-all duration-300 group-hover/item:w-full"></span>
                                                     </div>
                                                     <p className="text-[13px] text-gray-500 leading-snug">
                                                         {sub.description}
@@ -121,8 +117,12 @@ export function Navigation() {
 
                 {/* Mobile Toggle */}
                 <button
+                    type="button"
                     className="lg:hidden text-text-primary p-2"
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isOpen}
+                    data-fx="off"
                 >
                     {isOpen ? <X /> : <Menu />}
                 </button>
@@ -138,7 +138,7 @@ export function Navigation() {
                         <div key={item.label} className={`border-b border-border-warm pb-4 ${item.isCTA ? 'border-none pt-4' : ''}`}>
                             <Link
                                 href={item.href}
-                                className={`text-xl font-display mb-4 block uppercase ${item.isCTA ? 'inline-flex items-center justify-center px-6 py-4 bg-[#0433D3] text-white text-[13px] font-medium tracking-wide rounded-sm w-full' : 'text-text-primary'}`}
+                                className={`text-xl font-display mb-4 block uppercase ${item.isCTA ? 'inline-flex items-center justify-center px-6 py-4 bg-[#146EF5] text-white text-[13px] font-medium tracking-wide rounded-sm w-full' : 'text-text-primary'}`}
                                 onClick={() => setIsOpen(false)}
                             >
                                 {item.label}

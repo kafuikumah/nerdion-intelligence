@@ -1,38 +1,30 @@
 import Link from "next/link";
-import Image from "next/image";
+import { PartnerMarquee } from "@/components/PartnerMarquee";
+import { HeroPipeline } from "@/components/brand/HeroPipeline";
+import { HowWeWork } from "@/components/how-we-work/HowWeWork";
+import { PracticeHub } from "@/components/practice/PracticeHub";
+import { PROJECTS } from "@/lib/work";
+import { ScreenStack } from "@/components/work/ScreenStack";
+import { ClientLogo } from "@/components/work/ClientLogo";
+import type { CSSProperties } from "react";
 import {
   ArrowRight,
-  Database,
-  BarChart3,
-  Code2,
-  Search,
-  PenTool,
-  Code,
-  HeartHandshake,
-  Activity,
-  Sprout,
-  Globe,
-  Coins,
   ShieldCheck,
   LineChart,
   LayoutDashboard,
   History,
   Layers,
-  BrainCircuit
 } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 
 export default function Home() {
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
       {/* Hero Section */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-12 md:py-20 lg:py-32">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div className="animate-in stagger-1 min-w-0">
-            <p className="font-mono text-[10px] text-accent-green uppercase mb-4 md:mb-6">
-              Accra · Manchester
-            </p>
-            <h1 className="font-display text-[2rem] sm:text-4xl md:text-5xl lg:text-[88px] leading-[1.15] lg:leading-[1.05] text-text-primary mb-5 md:mb-6 lg:mb-8 tracking-tight break-words">
+            <h1 className="font-display text-[2rem] sm:text-4xl md:text-5xl lg:text-[clamp(3rem,5.4vw,5.5rem)] leading-[1.1] lg:leading-[1.02] text-text-primary mb-5 md:mb-6 lg:mb-8 tracking-tight break-words">
               Technology built for African development.
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-text-secondary mb-8 lg:mb-10 leading-relaxed">
@@ -42,172 +34,40 @@ export default function Home() {
             <div className="flex flex-row gap-3 sm:gap-4 mb-10 lg:mb-16">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3 sm:py-4 bg-[#0433D3] text-white text-[12px] sm:text-[15px] font-medium rounded-sm hover:bg-[#032BA1] transition-all shadow-sm whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3 sm:py-4 bg-[#146EF5] text-white text-[12px] sm:text-[15px] font-medium rounded-sm hover:bg-[#0B5AD9] transition-all shadow-sm whitespace-nowrap"
               >
                 WORK WITH US <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center px-5 sm:px-8 py-3 sm:py-4 border border-[#0433D3] text-[#0433D3] text-[12px] sm:text-[15px] font-medium rounded-sm hover:bg-[#0433D3]/5 transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center px-5 sm:px-8 py-3 sm:py-4 border border-[#146EF5] text-[#146EF5] text-[12px] sm:text-[15px] font-medium rounded-sm hover:bg-[#146EF5]/5 transition-all whitespace-nowrap"
               >
                 OUR SERVICES
               </Link>
             </div>
 
-            <div className="flex flex-col gap-3 min-w-0 mb-8 lg:mb-0">
-              <span className="font-mono text-[10px] text-text-secondary uppercase tracking-widest shrink-0">
-                Trusted By
-              </span>
-              <div className="relative w-full overflow-hidden before:absolute before:left-0 before:top-0 before:z-10 before:h-full before:w-8 md:before:w-12 before:bg-gradient-to-r before:from-background before:to-transparent after:absolute after:right-0 after:top-0 after:z-10 after:h-full after:w-8 md:after:w-12 after:bg-gradient-to-l after:from-background after:to-transparent">
-                <div className="flex gap-6 sm:gap-8 items-center whitespace-nowrap animate-[marquee-rtl_25s_linear_infinite] hover:[animation-play-state:paused] w-max">
-                  {/* First set of logos */}
-                  <div className="flex shrink-0 items-center justify-around gap-6 sm:gap-8 md:gap-12">
-                    {[
-                      { name: "African Union Commission", logo: "/logos/african_union_logo.png" },
-                      { name: "African Renaissance Trust", logo: "/logos/african_renaissance_logo.png" },
-                      { name: "MTN", logo: "/logos/mtn_logo.png" },
-                      { name: "Eco Africa Network", logo: "/logos/eco_africa_logo.png" },
-                      { name: "Ghana Water Company Limited", logo: "/logos/ghanawater_logo.png" },
-                      { name: "CalBank", logo: "/logos/calbank_logo.png" },
-                      { name: "AirtelTigo", logo: "/logos/airteltigo_logo.png" },
-                    ].map((org, index) => (
-                      <div key={`${org.name}-1-${index}`} className="flex items-center justify-center shrink-0">
-                        <Image
-                          src={org.logo}
-                          alt={`${org.name} logo`}
-                          width={80}
-                          height={32}
-                          className="object-contain h-5 sm:h-6 md:h-7 w-auto grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  {/* Second set of logos */}
-                  <div className="flex shrink-0 items-center justify-around gap-6 sm:gap-8 md:gap-12">
-                    {[
-                      { name: "African Union Commission", logo: "/logos/african_union_logo.png" },
-                      { name: "African Renaissance Trust", logo: "/logos/african_renaissance_logo.png" },
-                      { name: "MTN", logo: "/logos/mtn_logo.png" },
-                      { name: "Eco Africa Network", logo: "/logos/eco_africa_logo.png" },
-                      { name: "Ghana Water Company Limited", logo: "/logos/ghanawater_logo.png" },
-                      { name: "CalBank", logo: "/logos/calbank_logo.png" },
-                      { name: "AirtelTigo", logo: "/logos/airteltigo_logo.png" },
-                    ].map((org, index) => (
-                      <div key={`${org.name}-2-${index}`} className="flex items-center justify-center shrink-0">
-                        <Image
-                          src={org.logo}
-                          alt={`${org.name} logo`}
-                          width={80}
-                          height={32}
-                          className="object-contain h-5 sm:h-6 md:h-7 w-auto grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Hero Image — mobile only, after Trusted By */}
-            <div className="lg:hidden mt-10 w-full">
-              <div className="relative w-full aspect-[4/3] overflow-hidden rounded-sm">
-                <Image
-                  src="/Nerdion-hro-image.png"
-                  alt="Nerdion Systems Platform Showcase"
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-              </div>
-            </div>
           </div>
-          {/* Hero Image — desktop only, right column */}
-          <div className="hidden lg:block animate-in stagger-2">
-            <div className="relative aspect-square w-full bg-transparent overflow-hidden group transition-all duration-300">
-              <div className="relative w-full h-full">
-                <Image
-                  src="/Nerdion-hro-image.png"
-                  alt="Nerdion Systems Platform Showcase"
-                  fill
-                  className="object-contain transition-transform duration-75 group-hover:scale-[1.02]"
-                  sizes="50vw"
-                  priority
-                />
-              </div>
-            </div>
+          {/* Hero illustration: the data pipeline, from raw sources to decisions */}
+          <div className="animate-in stagger-2 min-w-0">
+            <HeroPipeline />
           </div>
         </div>
       </section>
 
-      {/* Practice Areas Section */ }
-      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 lg:py-32">
-        <div className="mb-20 animate-in">
-          <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Practice Areas</p>
-          <h2 className="font-display text-4xl lg:text-6xl text-text-primary mb-6">
-            Four practice areas. One unified data foundation.
-          </h2>
-          <p className="text-lg text-text-secondary max-w-2xl leading-relaxed">
-            We focus on turning fragmented administrative, programme, geospatial, economic and financial datasets into interoperable systems.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {[
-            {
-              num: "01",
-              icon: Code2,
-              title: "Product Engineering & Design",
-              text: "Production software engineered across every layer of the stack - frontend, backend, infrastructure, and design.",
-              tags: ["Mobile App", "Web App", "UI/UX", "Backend"]
-            },
-            {
-              num: "02",
-              icon: BrainCircuit,
-              title: "Machine Learning & AI",
-              text: "Production ML systems, predictive analytics, computer vision, and personalized recommendation engines.",
-              tags: ["Predictive Analytics", "Computer Vision", "AI Agents"]
-            },
-            {
-              num: "03",
-              icon: Database,
-              title: "Data Engineering & Analytics",
-              text: "Algorithmic builds data platforms, analytics systems, and infrastructure end-to-end with one senior team.",
-              tags: ["Analytics", "BI", "Infrastructure"]
-            },
-            {
-              num: "04",
-              icon: LineChart,
-              title: "Strategy & Advisory",
-              text: "Technical certainty and independent technical assessments for investors, acquirers, and founders.",
-              tags: ["AI Readiness", "Feasibility", "Due Diligence"]
-            },
-          ].map((item, idx) => (
-            <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green transition-all group animate-in flex flex-col justify-between" style={{ animationDelay: `${0.2 + idx * 0.1}s` }}>
-              <div>
-                <p className="font-mono text-[10px] text-text-secondary mb-8">{item.num}</p>
-                <GlassmorphicIcon icon={item.icon} size="md" className="mb-8" />
-                <h3 className="font-display text-2xl text-text-primary mb-4">{item.title}</h3>
-                <p className="text-sm text-text-secondary leading-relaxed mb-8">
-                  {item.text}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {item.tags.map(tag => (
-                  <span key={tag} className="px-3 py-1 bg-background border border-border-warm text-[10px] font-mono text-text-secondary rounded-full">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* Institutional partners */}
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 pb-20 lg:pb-28">
+        <h2 className="font-display text-2xl lg:text-4xl text-text-primary mb-6 lg:mb-8">
+          Trusted by the institutions shaping Africa&rsquo;s future.
+        </h2>
+        <PartnerMarquee />
       </section>
+
+      {/* Practice areas: interactive hub */}
+      <PracticeHub />
 
       {/* Delivery Model Section */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 lg:py-32 border-t border-border-warm animate-in">
         <div className="mb-20">
-          <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Delivery Model</p>
           <h2 className="font-display text-3xl md:text-5xl lg:text-6xl text-text-primary mb-6">
             Data and systems as delivery infrastructure
           </h2>
@@ -264,7 +124,7 @@ export default function Home() {
               ]
             }
           ].map((pillar, idx) => (
-            <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green hover:shadow-sm transition-all group flex flex-col justify-between" style={{ animationDelay: `${0.1 * idx}s` }}>
+            <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green hover:shadow-sm transition-all group flex flex-col justify-between rounded-2xl" style={{ animationDelay: `${0.1 * idx}s` }}>
               <div>
                 <GlassmorphicIcon icon={pillar.icon} size="md" className="mb-8" />
                 <h3 className="font-display text-2xl text-text-primary mb-6">{pillar.title}</h3>
@@ -282,64 +142,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How We Work Section */}
-      <section className="bg-dark-bg py-24 lg:py-32 text-white">
+      {/* How We Work: three stacked phases */}
+      <HowWeWork />
+
+      {/* Featured work */}
+      <section className="border-t border-border-warm py-24 lg:py-32 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-          <div className="mb-20 animate-in">
-            <p className="font-mono text-[10px] text-accent-gold uppercase mb-4">Our Process</p>
-            <h2 className="font-display text-3xl md:text-5xl lg:text-6xl mb-6">How we work</h2>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6 mb-14 lg:mb-20">
+            <h2 className="font-display text-4xl md:text-6xl lg:text-7xl tracking-[-0.03em] leading-[0.95] text-text-primary">
+              Selected work
+            </h2>
+            <Link href="/our-work" className="wk-btn self-start sm:self-auto">
+              All projects <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8">
-            {[
-              { num: "01", title: "Discovery", icon: Search, text: "Context analysis, stakeholder interviews, data landscape assessment, and problem definition." },
-              { num: "02", title: "Co-Design", icon: PenTool, text: "Collaborative definition of architecture, indicator frameworks, reporting, and governance model." },
-              { num: "03", title: "Prototype", icon: LayoutDashboard, text: "Rapid working prototype validated against real workflows and datasets before full development." },
-              { num: "04", title: "Build", icon: Code, text: "Structured engineering with iterative review cycles, QA, and client feedback loops throughout." },
-              { num: "05", title: "Deploy", icon: Layers, text: "Production deployment, data migration, integration testing, user acceptance, and go-live support." },
-              { num: "06", title: "Iterate", icon: HeartHandshake, text: "Post-launch monitoring, performance review, user feedback incorporation, and improvement cycles." },
-            ].map((step, idx) => (
-              <div key={idx} className="relative group animate-in" style={{ animationDelay: `${0.1 * idx}s` }}>
-                <div className="flex items-center gap-4 mb-4">
-                  <p className="font-mono text-[10px] text-text-secondary group-hover:text-accent-gold transition-colors">{step.num}</p>
-                  <GlassmorphicIcon icon={step.icon} size="sm" />
-                </div>
-                <h3 className="font-display text-xl mb-4">{step.title}</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">{step.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Work Section */}
-      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 lg:py-32">
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-16 animate-in">
-          <div>
-            <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Featured Work</p>
-            <h2 className="font-display text-3xl md:text-5xl lg:text-6xl text-text-primary">Recent projects</h2>
-          </div>
-          <Link href="/our-work" className="text-sm font-mono text-accent-green hover:underline sm:mb-2">
-            All Case Studies →
-          </Link>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-            {[
-              { client: "African Renaissance Trust (ART)", title: "Health Financing Insights", text: "Interactive analytics platform mapping domestic resources and benchmarking sovereign performances.", outcome: "Sovereign benchmarking", href: "/case-study/health-financing-dashboard" },
-              { client: "African Union Commission (AUC)", title: "African Debt Monitoring Mechanism", text: "A continental reference registry for public finance macro-surveillance and risk early warning.", outcome: "Macro surveillance", href: "/case-study/admm" }
-            ].map((project, idx) => (
-              <Link key={idx} href={project.href} className="group bg-white border border-border-warm p-10 hover:border-accent-green transition-all animate-in flex flex-col justify-between" style={{ animationDelay: `${0.1 * idx}s` }}>
-                <div>
-                    <p className="text-[11px] text-accent-green uppercase tracking-wide font-medium mb-4">{project.client}</p>
-                    <h3 className="font-display text-2xl text-text-primary mb-4 group-hover:text-accent-green transition-colors">{project.title}</h3>
-                    <p className="text-sm text-text-secondary leading-relaxed mb-8">{project.text}</p>
-                </div>
-                <div className="inline-block px-3 py-1 bg-accent-gold/10 border border-accent-gold/20 text-accent-gold text-[10px] font-semibold rounded-sm self-start">
-                  {project.outcome}
+          <div className="grid lg:grid-cols-3 gap-6">
+            {PROJECTS.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/case-study/${p.slug}`}
+                className="fw-card group"
+                style={{ "--acc": p.accent, "--acc2": p.accent2 } as CSSProperties}
+                data-fx="off"
+              >
+                <ScreenStack project={p} />
+                <div className="p-7 pt-2">
+                  <ClientLogo project={p} className="h-9 mb-5" />
+                  <h3 className="font-display text-2xl tracking-tight text-text-primary mb-2">{p.product}</h3>
+                  <p className="text-sm text-text-secondary flex items-center justify-between">
+                    {p.client} · {p.sector}
+                    <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" />
+                  </p>
                 </div>
               </Link>
             ))}
+          </div>
         </div>
       </section>
 

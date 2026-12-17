@@ -1,7 +1,7 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
+import { ExecCard } from "@/components/about/ExecCard";
+import { PageHero } from "@/components/brand/PageHero";
+import { SceneOffices } from "@/components/brand/heroScenes";
 import {
     ArrowRight,
     ShieldCheck,
@@ -21,41 +21,23 @@ import {
     Search
 } from "lucide-react";
 import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
+import { PartnerGrid } from "@/components/PartnerGrid";
 
 export default function About() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
-            {/* Hero */}
-            <section id="story" className="relative w-full h-[60vh] min-h-[500px] flex flex-col justify-end px-6 lg:px-12 py-16 lg:py-24 bg-cover bg-center scroll-mt-24 mb-16 lg:mb-24" style={{ backgroundImage: "url('/hero_about.png')" }}>
-                {/* Dark overlay for text readability */}
-                <div className="absolute inset-0 bg-black/60 z-0"></div>
-                
-                {/* Content */}
-                <div className="relative z-10 max-w-[1440px] mx-auto w-full h-full flex flex-col justify-end">
-                    <div>
-                        <nav className="flex gap-2 text-xs font-mono text-gray-300 uppercase mb-8">
-                            <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                            <span>/</span>
-                            <span className="text-white">About</span>
-                        </nav>
-                        <h1 className="font-display text-5xl lg:text-7xl text-white mb-6 max-w-4xl tracking-tight animate-in">
-                            Founded in Accra. <br />Built for the world.
-                        </h1>
-                        <p className="text-lg text-gray-300 max-w-2xl leading-relaxed animate-in stagger-1 pb-12">
-                            Nerdion Systems is a technology company developing tools, insight platforms, data analytics, and specialised software for development agencies, international NGOs, and social impact delivery partners.
-                        </p>
-                    </div>
-
-                    <div className="mt-8">
-                        <p className="font-display text-xl lg:text-2xl text-white/90">A small team. Serious engineering.</p>
-                    </div>
-                </div>
-            </section>
+            <PageHero id="story"
+                crumbs={[{ label: "About" }]}
+                title={<>Founded in Accra. <br />Built for the world.</>}
+                lead="Nerdion Systems is a technology company developing tools, insight platforms, data analytics, and specialised software for development agencies, international NGOs, and social impact delivery partners."
+                scene={<SceneOffices />}
+            >
+                <p className="font-display text-xl lg:text-2xl text-text-primary/80">A small team. Serious engineering.</p>
+            </PageHero>
 
             {/* TECH Values Section */}
             <section id="values" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
                 <div className="mb-16">
-                    <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Our Values</p>
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Operating Values (TECH)</h2>
                 </div>
 
@@ -82,9 +64,9 @@ export default function About() {
                             desc: "Measure success through improved decision quality and real delivery outcomes for people, recognizing that systems must work pragmatically with available, imperfect datasets."
                         }
                     ].map((val, idx) => (
-                        <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green transition-all group flex flex-col justify-between">
+                        <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green transition-all group flex flex-col justify-between rounded-2xl">
                             <div>
-                                <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-400/25 via-blue-500/10 to-blue-600/5 backdrop-blur-[8px] border border-blue-300/40 shadow-[0_8px_32px_0_rgba(4,51,211,0.12)] shadow-inner shadow-blue-300/25 overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-300 mb-8 font-display text-2xl font-bold text-[#0433D3]">
+                                <div className="relative flex items-center justify-center w-12 h-12 rounded-sm bg-gradient-to-br from-blue-400/25 via-blue-500/10 to-blue-600/5 backdrop-blur-[8px] border border-blue-300/40 shadow-[0_8px_32px_0_rgba(20,110,245,0.12)] shadow-inner shadow-blue-300/25 overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-300 mb-8 font-display text-2xl font-bold text-[#146EF5]">
                                     <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15 pointer-events-none" />
                                     <span className="relative z-10">{val.char}</span>
                                 </div>
@@ -99,50 +81,41 @@ export default function About() {
             {/* Leadership Section */}
             <section id="team" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
                 <div className="mb-16">
-                    <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Leadership</p>
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Executive Committee</h2>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-12">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
                     {[
                         {
                             name: "Kafui Kofi Kumah",
                             role: "Chief Executive Officer",
                             initials: "KK",
+                            photo: "/team/kafui-kumah-portrait.webp",
                             focus: ["Strategy", "Partnership Management", "Portfolio Oversight", "Delivery", "Accountability", "Client Relationships"]
                         },
                         {
                             name: "Hilary Kodji",
                             role: "Chief Technology Officer",
                             initials: "HK",
+                            photo: "/team/hilary-kodji-portrait.webp",
                             focus: ["Engineering & Product Strategy", "System Architecture", "Quality Assurance", "Security Posture", "Technical Standards"]
                         },
                         {
                             name: "Teddy Kamassah",
                             role: "Chief Finance Officer",
                             initials: "TK",
+                            photo: "/team/teddy-kamassah-portrait.webp",
                             focus: ["Financial Planning", "Pricing Support", "Project Financial Controls", "Reporting & Audit", "Commercial Risk"]
                         },
-                    ].map((member, idx) => (
-                        <div key={idx} className="group bg-white border border-border-warm p-10 hover:border-accent-green transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <div className="w-20 h-20 bg-accent-green/10 text-accent-green font-display text-2xl font-bold flex items-center justify-center rounded-full mb-8 group-hover:bg-accent-green group-hover:text-white transition-all duration-300">
-                                    {member.initials}
-                                </div>
-                                <h3 className="font-display text-2xl text-text-primary mb-1">{member.name}</h3>
-                                <p className="font-mono text-[10px] text-text-secondary uppercase mb-6">{member.role}</p>
-                            </div>
-                            <div className="space-y-2 mt-6 pt-6 border-t border-border-warm/50">
-                                <p className="font-mono text-[9px] text-text-secondary uppercase mb-2">Core Mandate:</p>
-                                <div className="flex flex-wrap gap-1.5">
-                                    {member.focus.map((item, fIdx) => (
-                                        <span key={fIdx} className="px-2 py-0.5 bg-background border border-border-warm text-[9px] text-text-secondary font-mono rounded-sm">
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                        {
+                            name: "Melchizedek Smith",
+                            role: "Director, Creative Digital Communications",
+                            initials: "MS",
+                            photo: "/team/melchizedek-smith-portrait.webp",
+                            focus: [] as string[]
+                        },
+                    ].map((member) => (
+                        <ExecCard key={member.name} name={member.name} role={member.role} photo={member.photo} />
                     ))}
                 </div>
 
@@ -190,9 +163,9 @@ export default function About() {
                                 focus: ["Executive Support", "Office Administration", "Stakeholder Scheduling", "Internal Coordination"]
                             }
                         ].map((member, idx) => (
-                            <div key={idx} className="group bg-white border border-border-warm p-8 hover:border-accent-green transition-all duration-300 flex flex-col justify-between">
+                            <div key={idx} className="group bg-white border border-border-warm p-8 hover:border-accent-green transition-all duration-300 flex flex-col justify-between rounded-2xl">
                                 <div>
-                                    <div className="w-14 h-14 bg-accent-green/5 text-accent-green font-display text-lg font-bold flex items-center justify-center rounded-full mb-6 group-hover:bg-accent-green group-hover:text-white transition-all duration-300">
+                                    <div className="w-14 h-14 bg-accent-green/5 text-accent-green font-display text-lg font-bold flex items-center justify-center rounded-sm mb-6 group-hover:bg-accent-green group-hover:text-white transition-all duration-300">
                                         {member.initials}
                                     </div>
                                     <h3 className="font-display text-xl text-text-primary mb-1">{member.name}</h3>
@@ -201,7 +174,7 @@ export default function About() {
                                 <div className="space-y-2 mt-4 pt-4 border-t border-border-warm/50">
                                     <div className="flex flex-wrap gap-1">
                                         {member.focus.map((item, fIdx) => (
-                                            <span key={fIdx} className="px-1.5 py-0.5 bg-background border border-border-warm text-[8px] text-text-secondary font-mono rounded-sm">
+                                            <span key={fIdx} className="px-1.5 py-0.5 bg-background border border-border-warm text-[8px] text-text-secondary font-mono rounded-xs">
                                                 {item}
                                             </span>
                                         ))}
@@ -216,7 +189,6 @@ export default function About() {
             {/* Corporate Structure Grid */}
             <section id="structure" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
                 <div className="mb-16">
-                    <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Divisions</p>
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Technical Expert Divisions</h2>
                 </div>
 
@@ -229,7 +201,7 @@ export default function About() {
                         { name: "Sustainability & Climate Division", icon: Globe, text: "Focuses on carbon tracking registries, MRV support platforms, and geospatial climate risk mapping." },
                         { name: "Research Division", icon: Search, text: "Focuses on peer-reviewed study consolidation, data translation, theory of change, and academic partnerships." }
                     ].map((division, idx) => (
-                        <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green hover:shadow-sm transition-all group flex flex-col justify-between">
+                        <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green hover:shadow-sm transition-all group flex flex-col justify-between rounded-2xl">
                             <div>
                                 <GlassmorphicIcon icon={division.icon} size="md" className="mb-8" />
                                 <h3 className="font-display text-2xl text-text-primary mb-4 group-hover:text-accent-green transition-colors">{division.name}</h3>
@@ -244,7 +216,6 @@ export default function About() {
             <section id="approach" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
                 <div className="grid lg:grid-cols-2 gap-16 items-start">
                     <div>
-                        <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Our Engagement</p>
                         <h2 className="font-display text-4xl lg:text-5xl text-text-primary mb-8 leading-tight">
                             Co-creation and managed technical support
                         </h2>
@@ -261,7 +232,7 @@ export default function About() {
                             { title: "Rapid Iterative Prototyping", icon: Settings, text: "We deploy working prototypes early to validate system logic against actual workflows before full development." },
                             { title: "Long-term Handover Support", icon: HeartHandshake, text: "Ensuring systems run beyond project cycles by transferring documentation, training, and source registers." },
                         ].map((item, idx) => (
-                            <div key={idx} className="bg-white border border-border-warm p-8 shadow-sm flex gap-6 group hover:border-accent-green transition-all">
+                            <div key={idx} className="bg-white border border-border-warm p-8 shadow-sm flex gap-6 group hover:border-accent-green transition-all rounded-2xl">
                                 <GlassmorphicIcon icon={item.icon} size="md" />
                                 <div>
                                     <h4 className="font-display text-xl text-text-primary mb-2">{item.title}</h4>
@@ -276,65 +247,10 @@ export default function About() {
             {/* Partnerships Section */}
             <section id="partners" className="max-w-[1440px] mx-auto px-6 lg:px-12 py-24 border-t border-border-warm animate-in scroll-mt-24">
                 <div className="mb-16">
-                    <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Partnerships</p>
                     <h2 className="font-display text-4xl lg:text-5xl text-text-primary">Trusted by international and regional allies</h2>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {[
-                        {
-                            name: "African Union Commission",
-                            logo: "/logos/african_union_logo.png",
-                            description: "Coordinating continental digital initiatives, regional integrations, and inter-state evidence systems across 55 Member States."
-                        },
-                        {
-                            name: "African Renaissance Trust",
-                            logo: "/logos/african_renaissance_logo.png",
-                            description: "Empowering communities through cultural preservation, education, and strategic developmental research partnerships."
-                        },
-                        {
-                            name: "MTN Group",
-                            logo: "/logos/mtn_logo.png",
-                            description: "Collaborating on mobile-first database applications, infrastructure dashboards, and connectivity analytics in West Africa."
-                        },
-                        {
-                            name: "Eco Africa Network",
-                            logo: "/logos/eco_africa_logo.png",
-                            description: "Building spatial data infrastructure and monitoring frameworks to track environmental resilience and sustainability metrics."
-                        },
-                        {
-                            name: "Ghana Water Company Limited",
-                            logo: "/logos/ghanawater_logo.png",
-                            description: "Developing utility management platforms, real-time consumer billing trackers, and leak detection telemetry systems."
-                        },
-                        {
-                            name: "CalBank",
-                            logo: "/logos/calbank_logo.png",
-                            description: "Integrating secure transaction APIs, trade finance tracking portals, and investment database infrastructure."
-                        },
-                        {
-                            name: "AirtelTigo",
-                            logo: "/logos/airteltigo_logo.png",
-                            description: "Partnering on corporate data services, beneficiary notifications, and low-bandwidth SMS reporting services."
-                        }
-                    ].map((partner, idx) => (
-                        <div key={idx} className="bg-white border border-border-warm p-10 hover:border-accent-green transition-all group flex flex-col justify-between">
-                            <div>
-                                <div className="h-16 flex items-center mb-8">
-                                    <Image
-                                        src={partner.logo}
-                                        alt={`${partner.name} logo`}
-                                        width={140}
-                                        height={60}
-                                        className="object-contain h-12 w-auto grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-                                    />
-                                </div>
-                                <h3 className="font-display text-2xl text-text-primary mb-4">{partner.name}</h3>
-                                <p className="text-xs text-text-secondary leading-relaxed">{partner.description}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                <PartnerGrid />
             </section>
         </div>
     );

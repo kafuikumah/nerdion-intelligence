@@ -1,30 +1,18 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowLeft, Network } from "lucide-react";
+import { PageHero } from "@/components/brand/PageHero";
+import { SceneMonitor } from "@/components/how-we-work/scenes";
+import { ArrowLeft } from "lucide-react";
 
 export default function Atlas() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
-                <nav className="flex gap-2 text-xs font-mono text-text-secondary uppercase mb-12">
-                    <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                    <span>/</span>
-                    <span className="text-text-primary">Resources</span>
-                    <span>/</span>
-                    <span className="text-text-primary">ATLAS by Nerdion</span>
-                </nav>
-
-                <div className="max-w-4xl animate-in">
-                    <p className="font-mono text-accent-green text-xs uppercase mb-4 flex items-center gap-2">
-                        <Network className="w-4 h-4" /> Coming Soon
-                    </p>
-                    <h1 className="font-display text-4xl lg:text-6xl text-text-primary tracking-tight leading-tight">
-                        ATLAS by Nerdion
-                    </h1>
-                    <p className="text-sm font-mono text-text-secondary mt-6">ADVANCED TRANSPARENCY, LEARNING & ACCOUNTABILITY SYSTEM</p>
-                </div>
-            </section>
+            <PageHero
+                crumbs={[{ label: "Resources" }, { label: "ATLAS by Nerdion" }]}
+                title="ATLAS by Nerdion"
+                scene={<SceneMonitor />}
+            >
+                <span className="pgh-badge">ADVANCED TRANSPARENCY, LEARNING & ACCOUNTABILITY SYSTEM</span>
+            </PageHero>
 
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">
                 <div className="hidden lg:block lg:col-span-3">

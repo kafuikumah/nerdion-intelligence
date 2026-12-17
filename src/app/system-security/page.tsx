@@ -1,27 +1,19 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, Lock, Activity, Eye, Terminal } from "lucide-react";
+import { PageHero } from "@/components/brand/PageHero";
+import { SceneGovernance } from "@/components/how-we-work/scenes";
+import { ArrowLeft } from "lucide-react";
 
 export default function SystemSecurity() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
             {/* Header */}
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
-                <nav className="flex gap-2 text-xs font-mono text-text-secondary uppercase mb-12">
-                    <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                    <span>/</span>
-                    <span className="text-text-primary">System Security</span>
-                </nav>
-
-                <div className="max-w-4xl animate-in">
-                    <p className="font-mono text-accent-green text-xs uppercase mb-4">Security & Operations</p>
-                    <h1 className="font-display text-4xl lg:text-6xl text-text-primary tracking-tight leading-tight">
-                        System Security Posture
-                    </h1>
-                    <p className="text-sm font-mono text-text-secondary mt-6">SECURITY STANDARD: VERSION 2.0</p>
-                </div>
-            </section>
+            <PageHero
+                crumbs={[{ label: "System Security" }]}
+                title="System Security Posture"
+                scene={<SceneGovernance />}
+            >
+                <span className="pgh-badge">SECURITY STANDARD: VERSION 2.0</span>
+            </PageHero>
 
             {/* Content Section */}
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">

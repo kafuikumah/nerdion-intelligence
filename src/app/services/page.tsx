@@ -1,6 +1,7 @@
-"use client";
-
 import Link from "next/link";
+import { PageHero } from "@/components/brand/PageHero";
+import { PracticeHub } from "@/components/practice/PracticeHub";
+import { ScenePractices } from "@/components/brand/heroScenes";
 import {
     ArrowRight,
     Database,
@@ -84,32 +85,17 @@ const practices = [
 export default function WhatWeDo() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
-            {/* Hero */}
-            <section className="relative w-full h-[60vh] min-h-[500px] flex flex-col justify-end px-6 lg:px-12 py-16 lg:py-24 bg-cover bg-center mb-16 lg:mb-24" style={{ backgroundImage: "url('/hero_services.png')" }}>
-                {/* Dark overlay for text readability */}
-                <div className="absolute inset-0 bg-black/60 z-0"></div>
-                
-                {/* Content */}
-                <div className="relative z-10 max-w-[1440px] mx-auto w-full h-full flex flex-col justify-end">
-                    <div>
-                        <nav className="flex gap-2 text-xs font-mono text-gray-300 uppercase mb-8">
-                            <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                            <span>/</span>
-                            <span className="text-white">Services</span>
-                        </nav>
-                        <h1 className="font-display text-5xl lg:text-7xl text-white mb-6 max-w-4xl tracking-tight animate-in">
-                            Rigorous engineering for complex sectors.
-                        </h1>
-                        <p className="text-lg text-gray-300 max-w-2xl leading-relaxed animate-in stagger-1 pb-12">
-                            We don&apos;t just advise; we engineer. Our practices merge deep sector expertise with production-grade software engineering to solve systemic challenges.
-                        </p>
-                    </div>
+            <PageHero
+                crumbs={[{ label: "Services" }]}
+                title={<>Rigorous engineering for complex sectors.</>}
+                lead={<>We don&apos;t just advise; we engineer. Our practices merge deep sector expertise with production-grade software engineering to solve systemic challenges.</>}
+                scene={<ScenePractices />}
+            >
+                <p className="font-display text-xl lg:text-2xl text-text-primary/80">A small team. Serious engineering.</p>
+            </PageHero>
 
-                    <div className="mt-auto">
-                        <p className="font-display text-xl lg:text-2xl text-white/90">A small team. Serious engineering.</p>
-                    </div>
-                </div>
-            </section>
+            {/* Interactive practice map */}
+            <PracticeHub />
 
             {/* Practices */}
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-32">
@@ -130,7 +116,7 @@ export default function WhatWeDo() {
                         {/* Right Content Column */}
                         <div className="lg:col-span-7 space-y-4">
                             {practice.services.map((service, sIdx) => (
-                                <div key={sIdx} className="bg-white border border-border-warm p-8 lg:p-10 group hover:border-accent-green transition-all flex gap-8 items-start">
+                                <div key={sIdx} className="bg-white border border-border-warm p-8 lg:p-10 group hover:border-accent-green transition-all flex gap-8 items-start rounded-2xl">
                                     <GlassmorphicIcon icon={service.icon} size="md" />
                                     <div>
                                         <h3 className="font-display text-2xl text-text-primary mb-3 group-hover:text-accent-green transition-colors">
@@ -150,7 +136,6 @@ export default function WhatWeDo() {
             {/* Delivery Infrastructure Detail */}
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-32 mt-32 border-t border-border-warm animate-in">
                 <div className="mb-20">
-                    <p className="font-mono text-[10px] text-accent-green uppercase mb-4">Our Delivery Standards</p>
                     <h2 className="font-display text-5xl lg:text-6xl text-text-primary mb-6">How we guarantee system viability</h2>
                     <p className="text-lg text-text-secondary max-w-2xl leading-relaxed">
                         Technology in development contexts succeeds only when it accommodates localized network limits, guarantees auditability, and transitions capacity to stakeholders.
@@ -176,7 +161,7 @@ export default function WhatWeDo() {
                             desc: "We ensure capacity is transferred. Nerdion provides detailed documentation, developer onboarding workshops, and operational support to make certain systems run smoothly long after project closure."
                         }
                     ].map((model, idx) => (
-                        <div key={idx} className="bg-white border border-border-warm p-12 hover:border-accent-green transition-all duration-300">
+                        <div key={idx} className="bg-white border border-border-warm p-12 hover:border-accent-green transition-all duration-300 rounded-3xl">
                             <h3 className="font-display text-2xl text-text-primary mb-4">{model.title}</h3>
                             <p className="text-sm text-text-secondary leading-relaxed">{model.desc}</p>
                         </div>

@@ -1,7 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft, Share2, Users, MessageSquare, ShieldCheck } from "lucide-react";
+import { GlassmorphicIcon } from "@/components/GlassmorphicIcon";
 
 export default function BeneficiaryFeedbackCaseStudy() {
     return (
@@ -18,7 +17,6 @@ export default function BeneficiaryFeedbackCaseStudy() {
 
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 animate-in">
                     <div className="max-w-4xl">
-                        <p className="font-mono text-accent-green text-xs uppercase mb-4">Case Study: Custom Digital Tools</p>
                         <h1 className="font-display text-5xl lg:text-7xl text-text-primary tracking-tight leading-tight">
                             Digital Beneficiary Accountability Portal.
                         </h1>
@@ -31,29 +29,23 @@ export default function BeneficiaryFeedbackCaseStudy() {
                 </div>
 
                 {/* Metric Bar */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-10 bg-white border border-border-warm shadow-sm animate-in stagger-1">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-10 bg-white border border-border-warm shadow-sm animate-in stagger-1 rounded-2xl">
                     <div className="flex items-center gap-6">
-                        <div className="w-12 h-12 bg-accent-gold/10 rounded-full flex items-center justify-center">
-                            <Users className="w-5 h-5 text-accent-gold" />
-                        </div>
+                        <GlassmorphicIcon icon={Users} size="sm" accent="gold" />
                         <div>
                             <p className="font-display text-2xl text-text-primary font-bold">1.2M Participants</p>
                             <p className="text-[10px] text-text-secondary font-mono uppercase">Active Engagement</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-6 md:border-l border-border-warm md:pl-8">
-                        <div className="w-12 h-12 bg-accent-green/10 rounded-full flex items-center justify-center">
-                            <MessageSquare className="w-5 h-5 text-accent-green" />
-                        </div>
+                        <GlassmorphicIcon icon={MessageSquare} size="sm" />
                         <div>
                             <p className="font-display text-2xl text-text-primary font-bold">Closed Loop</p>
                             <p className="text-[10px] text-text-secondary font-mono uppercase">Feedback System</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-6 md:border-l border-border-warm md:pl-8">
-                        <div className="w-12 h-12 bg-accent-gold/10 rounded-full flex items-center justify-center">
-                            <ShieldCheck className="w-5 h-5 text-accent-gold" />
-                        </div>
+                        <GlassmorphicIcon icon={ShieldCheck} size="sm" accent="gold" />
                         <div>
                             <p className="font-display text-2xl text-text-primary font-bold">High Compliance</p>
                             <p className="text-[10px] text-text-secondary font-mono uppercase">Data Privacy</p>
@@ -87,7 +79,7 @@ export default function BeneficiaryFeedbackCaseStudy() {
                 </div>
 
                 <div className="lg:col-span-4 animate-in stagger-3">
-                    <div className="bg-white border border-border-warm p-10 sticky top-32">
+                    <div className="bg-white border border-border-warm p-10 sticky top-32 rounded-2xl">
                         <h4 className="font-mono text-[10px] text-text-secondary uppercase mb-10 border-b border-border-warm pb-4">
                             Project Details
                         </h4>
@@ -105,7 +97,7 @@ export default function BeneficiaryFeedbackCaseStudy() {
                                 <p className="text-[10px] text-text-secondary font-mono uppercase mb-1">Services</p>
                                 <div className="flex flex-wrap gap-2 mt-2">
                                     {["Custom Digital Tools", "Feedback Systems", "SMS Integration"].map(s => (
-                                        <span key={s} className="px-3 py-1 bg-hover text-[10px] font-mono text-text-secondary rounded-sm">
+                                        <span key={s} className="px-3 py-1 bg-hover text-[10px] font-mono text-text-secondary rounded-xs">
                                             {s}
                                         </span>
                                     ))}

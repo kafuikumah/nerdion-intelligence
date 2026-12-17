@@ -1,27 +1,19 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowLeft, Scale, Shield, AlertTriangle } from "lucide-react";
+import { PageHero } from "@/components/brand/PageHero";
+import { ScenePartners } from "@/components/how-we-work/scenes";
+import { ArrowLeft } from "lucide-react";
 
 export default function TermsOfService() {
     return (
         <div className="bg-background pb-24 lg:pb-32">
             {/* Header */}
-            <section className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
-                <nav className="flex gap-2 text-xs font-mono text-text-secondary uppercase mb-12">
-                    <Link href="/" className="hover:text-accent-green transition-colors">Home</Link>
-                    <span>/</span>
-                    <span className="text-text-primary">Terms of Service</span>
-                </nav>
-
-                <div className="max-w-4xl animate-in">
-                    <p className="font-mono text-accent-green text-xs uppercase mb-4">Legal & Governance</p>
-                    <h1 className="font-display text-4xl lg:text-6xl text-text-primary tracking-tight leading-tight">
-                        Terms of Service
-                    </h1>
-                    <p className="text-sm font-mono text-text-secondary mt-6">LAST UPDATED: JULY 28, 2026</p>
-                </div>
-            </section>
+            <PageHero
+                crumbs={[{ label: "Terms of Service" }]}
+                title="Terms of Service"
+                scene={<ScenePartners />}
+            >
+                <span className="pgh-badge">LAST UPDATED: JULY 28, 2026</span>
+            </PageHero>
 
             {/* Content Section */}
             <section className="max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">
@@ -45,7 +37,7 @@ export default function TermsOfService() {
                         <section id="acceptance" className="scroll-mt-24">
                             <h2 className="font-display text-2xl text-text-primary mb-4 border-b border-border-warm pb-3">1. Acceptance of Terms</h2>
                             <p className="mb-4">
-                                These Terms of Service govern the use of Nerdion Systems' digital tools, website assets, staging portals, and data analytics repositories. By accessing or executing tasks on our platforms, you agree to comply with these terms on behalf of yourself and the organization you represent.
+                                These Terms of Service govern the use of Nerdion Systems&rsquo; digital tools, website assets, staging portals, and data analytics repositories. By accessing or executing tasks on our platforms, you agree to comply with these terms on behalf of yourself and the organization you represent.
                             </p>
                             <p>
                                 If you are acting on behalf of a sovereign state, regional economic block, or development finance institution, you warrant that you possess the necessary administrative authority to bind your organization to these conditions.
@@ -59,7 +51,7 @@ export default function TermsOfService() {
                             </p>
                             <ul className="list-disc pl-6 space-y-2">
                                 <li>Account credentials must be safeguarded and never shared across departments.</li>
-                                <li>You must immediately notify Nerdion Systems' security team if you suspect a breach.</li>
+                                <li>You must immediately notify Nerdion Systems&rsquo; security team if you suspect a breach.</li>
                                 <li>Nerdion Systems reserves the right to suspend accounts violating system integrity.</li>
                             </ul>
                         </section>
